@@ -1,0 +1,44 @@
+name: Publish to npm
+
+### Publishes @coinfia/identity on release tags only. The tag must match the package.json version (v1.2.3 -> 1.2.3).
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        ### See: https://github.com/actions/checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        ### See: https://github.com/actions/setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check tag matches package version
+        run: |
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Install modules
+        run: npm ci
+
+      ### Uses npm trusted publishing: on npmjs.com, open @coinfia/identity -> Settings -> Trusted Publisher,
+      ### and add GitHub Actions with this repository and workflow file (publish-npm.yml). No token secret is needed.
+      ### prepublishOnly regenerates the assets before packing.
+      - name: Publish
+        run: npm publish

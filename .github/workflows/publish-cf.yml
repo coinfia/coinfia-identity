@@ -1,0 +1,55 @@
+name: Publish to Cloudflare Pages
+
+### Deploys on release tags and the release branch only; pushes to main never deploy (Identity Assets Standard, section 8).
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - release
+
+env:
+  DEPLOY_DIRECTORY: 'build/.vitepress/dist'
+  PAGES_PROJECT_NAME: ${{ github.event.repository.name }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        ### See: https://github.com/actions/checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        ### See: https://github.com/actions/setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install modules
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      ### 1. Create a Cloudflare API token: https://dash.cloudflare.com/profile/api-tokens
+      ###    Create Custom Token -> Permissions: Account -> Cloudflare Pages: Edit
+      ### 2. Get your Cloudflare Account ID: https://dash.cloudflare.com/api/v4/accounts
+      ### 3. Add both to this repository's secrets (Settings -> Secrets and variables -> Actions):
+      ###    CLOUDFLARE_API_TOKEN  = <your-cloudflare-api-token>
+      ###    CLOUDFLARE_ACCOUNT_ID = <your-cloudflare-account-id>
+
+      - name: Deploy
+        ### See: https://github.com/cloudflare/wrangler-action
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ env.DEPLOY_DIRECTORY }} --project-name=${{ env.PAGES_PROJECT_NAME }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

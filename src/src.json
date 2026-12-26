@@ -1,0 +1,78 @@
+{
+	"output": "build",
+	"index": "index.md",
+	"theme": { "name": "axis", "icon": "./icon.svg" },
+	"copy": [
+		{ "src": "@/.vitepress/config.js", "dest": ".vitepress/config.js" }
+	],
+	"variants": {
+		"coinfia/icons/icon": {
+			"src": "./icon.svg",
+			"resize": ["16x16", "32x32", "64x64", "128x128", "256x256", "512x512", "1024x1024", "2048x2048"],
+			"metadata": { "exif": { "IFD0": { "Copyright": "Coinfia" } } },
+			"flatten": "#1C1C1B",
+			"quality": 100,
+			"save": ["jpeg", "png", "svg"]
+		},
+		"coinfia/icons/icon-transparent": {
+			"src": "./icon-transparent.svg",
+			"resize": ["16x16", "32x32", "64x64", "128x128", "150x150", "256x256", "512x512", "1024x1024", "2048x2048"],
+			"save": ["png", "svg"]
+		},
+		"coinfia/icons/ios": {
+			"src": "./icon.svg",
+			"resize": ["120x120", "152x152", "167x167", "180x180", "1024x1024"],
+			"metadata": { "exif": { "IFD0": { "Copyright": "Coinfia" } } },
+			"flatten": "#1C1C1B",
+			"quality": 100,
+			"save": ["png", "svg"]
+		},
+		"coinfia/favicons/icon": {
+			"src": "./icon.svg",
+			"resize": ["16x16", "32x32", "48x48", "144x144", "152x152", "192x192", "512x512"],
+			"manifest": {
+				"file": "manifest.json",
+				"options": {
+					"name": "Coinfia",
+					"theme_color": "#1C1C1B",
+					"background_color": "#FFFFFF"
+				}
+			},
+			"save": ["png", "svg"]
+		},
+		"coinfia/logo/color-transparent": {
+			"src": "./logo.svg",
+			"resize": ["auto x 60", "500 x auto", "1000 x auto"],
+			"save": ["png", "svg"]
+		},
+		"coinfia/logo/color-white": {
+			"src": "./logo.svg",
+			"resize": ["auto x 60", "500 x auto", "1000 x auto"],
+			"metadata": { "exif": { "IFD0": { "Copyright": "Coinfia" } } },
+			"flatten": "#FFFFFF",
+			"quality": 100,
+			"save": ["png", "jpeg", "svg"]
+		},
+		"coinfia/logo/mono-white": {
+			"src": "./logo-white.svg",
+			"resize": ["auto x 60", "500 x auto", "1000 x auto"],
+			"save": ["png", "svg"]
+		},
+		"coinfia/logo/black-on-white": {
+			"src": "./logo-black-on-white.svg",
+			"resize": ["auto x 60", "500 x auto", "1000 x auto"],
+			"metadata": { "exif": { "IFD0": { "Copyright": "Coinfia" } } },
+			"flatten": "#FFFFFF",
+			"quality": 100,
+			"save": ["png", "jpeg", "svg"]
+		},
+		"coinfia/logo/white-on-black": {
+			"src": "./logo-white-on-black.svg",
+			"resize": ["auto x 60", "500 x auto", "1000 x auto"],
+			"metadata": { "exif": { "IFD0": { "Copyright": "Coinfia" } } },
+			"flatten": "#1C1C1B",
+			"quality": 100,
+			"save": ["png", "jpeg", "svg"]
+		}
+	}
+}

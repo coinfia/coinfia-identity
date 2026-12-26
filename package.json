@@ -1,0 +1,46 @@
+{
+  "name": "@coinfia/identity",
+  "version": "1.0.0",
+  "description": "Coinfia identity assets (Identity Assets Standard 1.0)",
+  "homepage": "https://github.com/coinfia/coinfia-identity",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/coinfia/coinfia-identity.git"
+  },
+  "files": [
+    "build/coinfia/**/*",
+    "!build/coinfia/**/*.zip",
+    "src/*.svg"
+  ],
+  "exports": {
+    "./icons/*": "./build/coinfia/icons/*",
+    "./favicons/*": "./build/coinfia/favicons/*",
+    "./logo/*": "./build/coinfia/logo/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "npm run dicc:clean && npm run dicc:build && npm run vite:build && npm run assets:publish",
+    "dicc:clean": "rimraf build",
+    "dicc:build": "identity-build -c src/src.json",
+    "vite:dev": "vitepress dev build",
+    "vite:build": "vitepress build build",
+    "vite:serve": "vitepress serve build",
+    "assets:publish": "node -e \"const fs=require('fs');for(const e of fs.readdirSync('build',{withFileTypes:true}))if(e.isDirectory()&&!e.name.startsWith('.'))fs.cpSync('build/'+e.name,'build/.vitepress/dist/'+e.name,{recursive:true});if(fs.existsSync('build/assets.zip'))fs.copyFileSync('build/assets.zip','build/.vitepress/dist/assets.zip')\"",
+    "prepublishOnly": "npm run dicc:clean && npm run dicc:build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@p8ec/identity-builder": "^0.2.1",
+    "rimraf": "^6.1.4",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.46"
+  }
+}
